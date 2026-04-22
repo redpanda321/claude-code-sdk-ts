@@ -18,6 +18,7 @@ export default defineConfig({
     subagents: "src/subagents/index.ts",
     permissions: "src/permissions/index.ts",
     compaction: "src/compaction/index.ts",
+    adapters: "src/adapters/index.ts",
   },
   format: ["esm"],
   // Plan 05: declarations temporarily disabled while Plan 06 finishes the
