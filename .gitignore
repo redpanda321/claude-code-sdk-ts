@@ -1,0 +1,12 @@
+node_modules
+dist
+.turbo
+.DS_Store
+*.tsbuildinfo
+coverage
+.env
+.env.*
+!.env.example
+*.log
+.vscode/
+.idea/

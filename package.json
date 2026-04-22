@@ -1,0 +1,61 @@
+{
+  "name": "@redpanda321/claude-code-sdk-ts",
+  "version": "0.0.0",
+  "description": "TypeScript SDK for building Claude Code-style agents — a reshape of claude-code-best (CCB) as a library",
+  "type": "module",
+  "license": "MIT",
+  "author": "redpanda321",
+  "homepage": "https://github.com/redpanda321/claude-code-sdk-ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/redpanda321/claude-code-sdk-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/redpanda321/claude-code-sdk-ts/issues"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "agent",
+    "sdk",
+    "typescript",
+    "mcp",
+    "tools",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "lint": "biome lint src/",
+    "format": "biome format --write src/",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-test-module-mocks",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@changesets/cli": "^2.27.9",
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}
