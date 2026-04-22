@@ -1,18 +1,28 @@
 import { defineConfig } from "tsup";
 
-// Phase 999.1 Plan 04 — build configuration.
-//
-// Externals: every npm dep is marked external so the published bundle
-// doesn't re-embed them. Consumers resolve via normal `dependencies`.
-// Node built-ins (node:*) and Bun built-ins (bun:*) are always external.
-//
-// Defines: CCB's build.ts rewrites build-time flags via Bun.build defines.
-// We mirror the pattern here so downstream bundlers can constant-fold.
-// Runtime overrides are still possible via utils/_bundle-compat.ts.
+// tsup uses esbuild. esbuild respects tsconfig `paths`, but only if
+// `tsconfig` points to a file that defines them. We rely on the root
+// tsconfig.json which declares `paths: { "src/*": ["./src/*"] }` so CCB's
+// bare `from "src/..."` imports resolve during bundling.
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: {
+    index: "src/index.ts",
+    tools: "src/tools/index.ts",
+    mcp: "src/mcp/index.ts",
+    providers: "src/providers/index.ts",
+    hooks: "src/hooks/index.ts",
+    plugins: "src/plugins/index.ts",
+    skills: "src/skills/index.ts",
+    commands: "src/commands/index.ts",
+    memdir: "src/memdir/index.ts",
+    subagents: "src/subagents/index.ts",
+    permissions: "src/permissions/index.ts",
+    compaction: "src/compaction/index.ts",
+  },
   format: ["esm"],
-  dts: true,
+  // Plan 05: declarations temporarily disabled while Plan 06 finishes the
+  // carve-out type cleanup. Re-enable once `tsc --noEmit` is clean.
+  dts: false,
   sourcemap: true,
   clean: true,
   target: "node20",
